@@ -282,10 +282,10 @@ a {
 
 .hero-display {
   margin: 0 0 2rem 0;
-  font-size: clamp(2.15rem, 3.8vw, 3.85rem);
+  font-size: clamp(2.35rem, 4.2vw, 4.25rem);
   font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
   color: var(--ivory);
   text-wrap: balance;
 }
