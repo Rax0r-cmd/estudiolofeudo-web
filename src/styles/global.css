@@ -306,6 +306,11 @@ a {
   color: rgba(245, 239, 230, 0.86);
 }
 
+.hero-copy strong {
+  color: var(--ivory);
+  font-weight: 700;
+}
+
 .hero-footer {
   display: flex;
   flex-wrap: wrap;
