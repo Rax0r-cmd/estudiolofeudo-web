@@ -31,13 +31,17 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   <div class="opening-right">
     <figure class="portrait-mat" data-gsap="hero-photo">
       <div class="portrait-box">
-        <img
-          src={`${base}assets/images/estudio-lofeudo-titular.png`}
-          alt="Dra. Ana María Lofeudo en su estudio jurídico"
-          width="1200"
-          height="1200"
-          fetchpriority="high"
-        />
+        <picture>
+          <source srcset={`${base}assets/images/estudio-lofeudo-titular.webp`} type="image/webp" />
+          <img
+            src={`${base}assets/images/estudio-lofeudo-titular.png`}
+            alt="Dra. Ana María Lofeudo en su estudio jurídico de Mar del Plata"
+            width="1200"
+            height="1200"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
       </div>
       <figcaption class="portrait-caption">
         Dra. LOFEUDO, ANA MARIA

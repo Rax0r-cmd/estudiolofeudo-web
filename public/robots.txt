@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rax0r-cmd.github.io/estudiolofeudo-web/sitemap.xml

@@ -7,12 +7,44 @@ interface Props {
 }
 
 const {
-  title = 'ESTUDIO LOFEUDO — Abogacía Estratégica',
-  description = 'Estudio jurídico independiente dirigido por ESTUDIO LOFEUDO. Derecho civil, sucesiones, comercial, laboral y de familia.',
+  title = 'Estudio Lofeudo | Sucesiones, Usucapión y Abogacía en Mar del Plata',
+  description = 'Estudio jurídico independiente dirigido por la Dra. Ana María Lofeudo & Asociadas en Mar del Plata (Salta 1232). Especialistas en sucesiones, juicios de usucapión, derecho civil y comercial, laboral, ART y familia.',
 } = Astro.props;
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const siteOrigin = (Astro.site ? Astro.site.toString() : 'https://rax0r-cmd.github.io').replace(/\/$/, '');
+const canonicalUrl = `${siteOrigin}${base}`;
+const ogImageUrl = `${siteOrigin}${base}assets/images/estudio-lofeudo-titular.png`;
+
+const schemaOrg = {
+  '@context': 'https://schema.org',
+  '@type': ['LegalService', 'Attorney'],
+  name: 'Estudio Lofeudo — Dra. Ana María Lofeudo & Asociadas',
+  description,
+  url: canonicalUrl,
+  image: ogImageUrl,
+  email: 'analofeudo@hotmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Salta 1232',
+    addressLocality: 'Mar del Plata',
+    addressRegion: 'Provincia de Buenos Aires',
+    addressCountry: 'AR',
+  },
+  areaServed: {
+    '@type': 'City',
+    name: 'Mar del Plata',
+  },
+  knowsAbout: [
+    'Sucesiones',
+    'Usucapión',
+    'Derecho Civil y Comercial',
+    'Derecho Laboral',
+    'ART',
+    'Derecho de Familia',
+  ],
+};
 
 const fontCss = `
 @font-face {
@@ -51,15 +83,35 @@ const fontCss = `
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+
+    <!-- Open Graph / WhatsApp -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Estudio Lofeudo" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content="Dra. Ana María Lofeudo en su estudio jurídico en Mar del Plata" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Schema.org Local SEO JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+
     <link
       rel="preload"
       href={`${base}assets/fonts/schibsted-grotesk-latin.woff2`}

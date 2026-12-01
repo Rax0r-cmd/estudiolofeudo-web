@@ -12,13 +12,17 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
       <span class="brand-name">ESTUDIO LOFEUDO</span>
       <span class="brand-tag">Abogacía</span>
       -->
-      <img
-        src={`${base}assets/images/logo-estudio-lofeudo.png`}
-        alt="Estudio Lofeudo — Abogacía"
-        class="brand-logo"
-        width="320"
-        height="78"
-      />
+      <picture>
+        <source srcset={`${base}assets/images/logo-estudio-lofeudo.webp`} type="image/webp" />
+        <img
+          src={`${base}assets/images/logo-estudio-lofeudo.png`}
+          alt="Estudio Lofeudo — Abogacía en Mar del Plata"
+          class="brand-logo"
+          width="320"
+          height="78"
+          decoding="async"
+        />
+      </picture>
     </a>
 
     <button

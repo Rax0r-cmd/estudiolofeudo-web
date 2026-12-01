@@ -13,14 +13,18 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   </div>
 
   <figure class="full-bleed-plate">
-    <img
-      src={`${base}assets/images/studio-architecture.png`}
-      alt="Sala de trabajo y archivo monográfico de Estudio Lofeudo"
-      width="1400"
-      height="788"
-      loading="lazy"
-      class="parallax-img"
-      data-gsap="parallax"
-    />
+    <picture>
+      <source srcset={`${base}assets/images/studio-architecture.webp`} type="image/webp" />
+      <img
+        src={`${base}assets/images/studio-architecture.png`}
+        alt="Sala de trabajo y archivo jurídico de Estudio Lofeudo en Mar del Plata"
+        width="1400"
+        height="788"
+        loading="lazy"
+        decoding="async"
+        class="parallax-img"
+        data-gsap="parallax"
+      />
+    </picture>
   </figure>
 </section>

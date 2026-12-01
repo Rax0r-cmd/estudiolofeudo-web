@@ -7,6 +7,9 @@ dist/
 /index.html
 /_astro/
 /assets/
+/favicon.svg
+/robots.txt
+/sitemap.xml
 
 # Tooling & raw source duplicates
 .impeccable/
