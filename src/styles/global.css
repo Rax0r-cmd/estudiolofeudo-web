@@ -681,7 +681,8 @@ a {
 
 .meta-pair dd {
   margin: 0;
-  color: rgba(245, 239, 230, 0.84);
+  font-weight: 700;
+  color: var(--ivory);
 }
 
 .location-minimap {
