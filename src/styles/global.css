@@ -720,16 +720,16 @@ a {
 .field-group select,
 .field-group textarea {
   width: 100%;
-  padding: 0.85rem 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--rule-inverted);
+  padding: 0.9rem 1rem;
+  background-color: rgba(245, 239, 230, 0.06);
+  border: 1px solid rgba(197, 166, 125, 0.32);
+  border-bottom: 1.5px solid var(--champagne);
   border-radius: 0;
   color: var(--ivory);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.4;
-  transition: border-color 160ms var(--ease-expo);
+  transition: background-color 160ms var(--ease-expo), border-color 160ms var(--ease-expo);
 }
 
 .field-group select option {
@@ -739,13 +739,14 @@ a {
 
 .field-group input::placeholder,
 .field-group textarea::placeholder {
-  color: rgba(245, 239, 230, 0.65);
+  color: rgba(245, 239, 230, 0.62);
 }
 
 .field-group input:focus,
 .field-group select:focus,
 .field-group textarea:focus {
-  border-bottom-color: var(--champagne);
+  background-color: rgba(245, 239, 230, 0.1);
+  border-color: var(--champagne);
 }
 
 .field-group input:focus-visible,
