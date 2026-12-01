@@ -56,6 +56,37 @@ const schemaOrg = {
   ],
 };
 
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Qué servicios ofrece Estudio Lofeudo en sucesiones?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Estudio Lofeudo gestiona sucesiones ab intestato y testamentarias, declaratoria de herederos, particiones hereditarias, cesión de derechos e inscripción registral de bienes en Mar del Plata, Provincia de Buenos Aires y CABA.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo se tramita un juicio de usucapión con el estudio?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Se realiza un análisis integral de la prueba posesoria, planos y antecedentes registrales para iniciar el juicio de usucapión (prescripción adquisitiva) y obtener la escritura del inmueble.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Dónde atiende la Dra. Ana María Lofeudo & Asociadas?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'El estudio se encuentra en Salta 1232, Mar del Plata, Provincia de Buenos Aires, y atiende causas tanto en Mar del Plata como en Ciudad y Provincia de Buenos Aires.',
+      },
+    },
+  ],
+};
+
 const fontCss = `
 @font-face {
   font-family: "Schibsted Grotesk";
@@ -119,8 +150,10 @@ const fontCss = `
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- Schema.org Local SEO JSON-LD -->
+    <!-- Schema.org Local SEO & GEO JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <link rel="alternate" type="text/plain" href={`${base}llms.txt`} title="LLMs.txt" />
 
     <link
       rel="preload"
