@@ -30,10 +30,21 @@ document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) =>
   anchor.addEventListener('click', (event) => {
     const href = anchor.getAttribute('href');
     if (!href || href === '#') return;
+
+    event.preventDefault();
+
+    if (href === '#inicio') {
+      if (lenis) {
+        lenis.scrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+      return;
+    }
+
     const target = document.querySelector<HTMLElement>(href);
     if (!target) return;
 
-    event.preventDefault();
     if (lenis) {
       lenis.scrollTo(target, { offset: 0 });
     } else {
