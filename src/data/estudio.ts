@@ -17,7 +17,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     code: 'ESPECIALIDAD PRINCIPAL — Sucesiones · Posesión · Escrituración',
     title: 'Tramitación sucesoria y juicios de usucapión.',
     description:
-      'Dedicación especial a sucesiones ab intestato y testamentarias, declaratoria de herederos, partición e inscripción de bienes, y juicios de usucapión (prescripción adquisitiva) para regularizar títulos y defender la posesión de inmuebles.',
+      'Dedicación especial a sucesiones ab intestato y testamentarias, declaratoria de herederos, partición e inscripción de bienes, y juicios de usucapión (prescripción adquisitiva) para obtener la escritura y defender la posesión de inmuebles.',
     deliverables: [
       'Sucesiones, declaratoria de herederos e inscripción registral de bienes',
       'Juicios de usucapión (prescripción adquisitiva) y defensa posesoria',
