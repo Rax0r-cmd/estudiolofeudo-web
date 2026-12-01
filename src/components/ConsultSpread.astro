@@ -1,0 +1,102 @@
+---
+import { PRACTICE_AREAS } from '../data/estudio';
+---
+
+<section class="consult-spread" id="consulta" aria-labelledby="consulta-heading">
+  <div class="asymmetric-grid consult-top">
+    <div class="consult-headline-col" data-gsap="reveal">
+      <h2 id="consulta-heading" class="consult-monumental">
+        CONSULTAS
+      </h2>
+      <p class="consult-lead">
+        Atención directa en nuestro estudio o mediante entrevista programada. Respuesta dentro de las 24 horas hábiles.
+      </p>
+
+      <dl class="consult-meta">
+        <div class="meta-pair">
+          <dt>Correo directo</dt>
+          <dd><a href="mailto:estudio@lofeudoabogada.com.ar">estudio@lofeudoabogada.com.ar</a></dd>
+        </div>
+        <div class="meta-pair">
+          <dt>Dirección</dt>
+          <dd>Salta 1232</dd>
+        </div>
+      </dl>
+
+      <div class="location-minimap">
+        <iframe
+          src="https://maps.google.com/maps?q=Salta%201232&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          title="Minimapa de ubicación — Salta 1232"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="consult-form-col">
+      <form id="consultation-form" class="architectural-form" novalidate>
+        <div class="field-group">
+          <label for="client-name">Nombre y apellido</label>
+          <input
+            type="text"
+            id="client-name"
+            name="name"
+            autocomplete="name"
+            required
+            placeholder="Martín Echeverría"
+          />
+          <span class="field-error" id="error-name" aria-live="polite"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="client-email">Correo electrónico</label>
+          <input
+            type="email"
+            id="client-email"
+            name="email"
+            autocomplete="email"
+            required
+            placeholder="nombre@correo.com.ar"
+          />
+          <span class="field-error" id="error-email" aria-live="polite"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="client-area">Área de consulta</label>
+          <select id="client-area" name="area" required>
+            {
+              PRACTICE_AREAS.map((area) => (
+                <option value={area.selectValue}>
+                  {area.num} — {area.label}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="client-summary">Breve detalle de su consulta</label>
+          <textarea
+            id="client-summary"
+            name="summary"
+            rows="3"
+            required
+            placeholder="Cuéntenos brevemente el motivo de su consulta."
+          ></textarea>
+          <span class="field-error" id="error-summary" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="submit-action" id="submit-btn">
+          CONSULTAS <span aria-hidden="true">→</span>
+        </button>
+
+        <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="colophon">
+    <span>ESTUDIO LOFEUDO · Salta 1232</span>
+    <a href="#inicio" class="back-top">Subir ↑</a>
+  </footer>
+</section>

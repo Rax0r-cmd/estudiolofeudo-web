@@ -1,0 +1,47 @@
+---
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+---
+
+<section class="opening-split" aria-labelledby="hero-title">
+  <div class="opening-left">
+    <div class="opening-left-inner">
+      <p class="mobile-attorney-name">Dra. LOFEUDO, ANA MARIA</p>
+      <h1 id="hero-title" class="hero-display" data-gsap="hero-title">
+        Defensa legal y<br />
+        <span class="hero-display-serif">estrategia jurídica</span><br />
+        de confianza.
+      </h1>
+
+      <p class="hero-copy" data-gsap="hero-thesis">
+        Estudio Lofeudo ofrece asesoramiento integral y patrocinio letrado en derecho civil, sucesiones, comercial, laboral y de familia. Atención personalizada en cada causa, con rigor técnico y trato directo.
+      </p>
+
+      <div class="hero-footer" data-gsap="hero-thesis">
+        <a href="#consulta" class="hero-cta">
+          CONSULTAS <span class="action-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#practica" class="hero-secondary-link">
+          Explorar áreas de práctica
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="opening-right">
+    <figure class="portrait-mat" data-gsap="hero-photo">
+      <div class="portrait-box">
+        <img
+          src={`${base}assets/images/estudio-lofeudo-titular.png`}
+          alt="Dra. Ana María Lofeudo en su estudio jurídico"
+          width="1200"
+          height="1200"
+          fetchpriority="high"
+        />
+      </div>
+      <figcaption class="portrait-caption">
+        Dra. LOFEUDO, ANA MARIA
+      </figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+---
+import { PRACTICE_AREAS } from '../data/estudio';
+
+const initial = PRACTICE_AREAS[0];
+---
+
+<section class="practice-spread" id="practica" aria-labelledby="practica-heading">
+  <div class="asymmetric-grid practice-top">
+    <h2 id="practica-heading" class="spread-title" data-gsap="reveal">Áreas de práctica</h2>
+  </div>
+
+  <div class="asymmetric-grid practice-layout">
+    <div class="practice-index" role="tablist" aria-label="Áreas de práctica jurídica">
+      {
+        PRACTICE_AREAS.map((area, index) => (
+          <button
+            type="button"
+            class={`practice-row ${index === 0 ? 'is-active' : ''}`}
+            role="tab"
+            id={`tab-${area.id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls="panel-practica"
+            data-area={area.id}
+          >
+            <span class="row-num">{area.num}</span>
+            <span class="row-label">{area.label}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div
+      class="practice-dossier"
+      id="panel-practica"
+      role="tabpanel"
+      aria-labelledby={`tab-${initial.id}`}
+      aria-live="polite"
+    >
+      <h3 class="dossier-heading" id="dossier-title">{initial.title}</h3>
+      <span class="dossier-tag" id="dossier-code">{initial.code}</span>
+      <p class="dossier-copy" id="dossier-description">{initial.description}</p>
+      <ul class="dossier-list" id="dossier-deliverables">
+        {initial.deliverables.map((item) => <li>{item}</li>)}
+      </ul>
+      <a
+        href="#consulta"
+        class="editorial-action dossier-link"
+        id="dossier-cta"
+        data-prefill={initial.selectValue}
+      >
+        Consultar sobre esta materia <span class="action-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+# Dependencies & Astro build outputs
+node_modules/
+dist/
+.astro/
+
+# Local XAMPP deployed copies (rebuilt from src/ + public/)
+/index.html
+/_astro/
+/assets/
+
+# Tooling & raw source duplicates
+.impeccable/
+.agents/
+skills-lock.json
+*.log
+.DS_Store
+Thumbs.db

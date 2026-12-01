@@ -1,0 +1,26 @@
+---
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+---
+
+<section class="manifesto-spread" aria-labelledby="manifesto-title">
+  <div class="asymmetric-grid manifesto-band">
+    <div class="manifesto-col" data-gsap="manifesto">
+      <h2 id="manifesto-title" class="manifesto-heading">
+        El criterio jurídico no admite <span class="manifesto-accent">producción en serie.</span>
+      </h2>
+    </div>
+  </div>
+
+  <figure class="full-bleed-plate">
+    <img
+      src={`${base}assets/images/studio-architecture.png`}
+      alt="Sala de trabajo y archivo monográfico de Estudio Lofeudo"
+      width="1400"
+      height="788"
+      loading="lazy"
+      class="parallax-img"
+      data-gsap="parallax"
+    />
+  </figure>
+</section>

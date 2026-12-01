@@ -1,0 +1,24 @@
+---
+import { CRITERION_PILLARS } from '../data/estudio';
+---
+
+<section class="criterion-spread" id="criterio" aria-labelledby="criterio-heading">
+  <div class="asymmetric-grid">
+    <div class="criterion-left" data-gsap="reveal">
+      <h2 id="criterio-heading" class="spread-title">
+        Sin delegación en junior. Sin capas intermedias.
+      </h2>
+    </div>
+
+    <div class="criterion-right">
+      {
+        CRITERION_PILLARS.map((pillar) => (
+          <article class="criterion-entry" data-gsap="reveal">
+            <h3 class="entry-title">{pillar.title}</h3>
+            <p class="entry-copy">{pillar.copy}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,980 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #481f2b;
+  --color-wine: #763847;
+  --color-champagne: #c5a67d;
+  --color-champagne-bright: #d7bc97;
+  --color-ivory: #f5efe6;
+  --color-ivory-soft: #ebe2d4;
+  --color-ebony: #292321;
+  --color-ebony-muted: #574d4a;
+
+  --font-sans: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+
+:root {
+  --burgundy: #481f2b;
+  --wine: #763847;
+  --champagne: #c5a67d;
+  --champagne-bright: #d7bc97;
+  --ivory: #f5efe6;
+  --ivory-soft: #ebe2d4;
+  --ebony: #292321;
+  --ebony-muted: #574d4a;
+  --rule: rgba(41, 35, 33, 0.85);
+  --rule-subtle: rgba(118, 56, 71, 0.22);
+  --rule-champagne: rgba(197, 166, 125, 0.35);
+  --rule-inverted: rgba(245, 239, 230, 0.24);
+  --error: #f2b8b5;
+
+  --gutter: clamp(1.5rem, 4vw, 4.5rem);
+  --grid-gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Browser surfaces themed from ESTUDIO LOFEUDO Burgundy & Champagne palette */
+::selection {
+  background-color: var(--burgundy);
+  color: var(--ivory);
+}
+
+html {
+  scrollbar-color: var(--burgundy) var(--ivory);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--burgundy);
+}
+
+body {
+  margin: 0;
+  background-color: var(--ivory);
+  color: var(--ebony);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--champagne);
+}
+
+a {
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--burgundy);
+  color: var(--ivory);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ==========================================================================
+   Horizontal Minimalist Header (Transparent over Hero -> Burgundy on Scroll)
+   ========================================================================== */
+
+.top-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: transparent;
+  border-bottom: 1px solid rgba(197, 166, 125, 0.22);
+  transition: background-color 280ms var(--ease-expo), border-color 280ms var(--ease-expo);
+}
+
+.top-header.is-scrolled,
+.top-header.is-menu-open {
+  background-color: var(--burgundy);
+  border-bottom-color: var(--rule-champagne);
+}
+
+.header-progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--champagne);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0.7rem var(--gutter) 0.7rem clamp(0.75rem, 1.8vw, 1.75rem);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.brand-logo {
+  display: block;
+  height: 58px;
+  width: auto;
+}
+
+.brand-name {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--ivory);
+}
+
+.brand-tag {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--champagne);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgba(245, 239, 230, 0.84);
+  padding: 0.25rem 0;
+  transition: color 180ms var(--ease-expo);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: var(--champagne);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-expo);
+}
+
+.nav-link:hover,
+.nav-link.is-current {
+  color: var(--champagne);
+}
+
+.nav-link:hover::after,
+.nav-link.is-current::after {
+  transform: scaleX(1);
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1.25rem;
+  background-color: transparent;
+  color: var(--ivory);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--champagne);
+  transition: background-color 200ms var(--ease-expo), color 200ms var(--ease-expo);
+}
+
+.nav-cta:hover {
+  background-color: var(--champagne);
+  color: var(--burgundy);
+}
+
+/* ==========================================================================
+   Editorial Canvas & Asymmetric Grid
+   ========================================================================== */
+
+.editorial-canvas {
+  margin-left: 0;
+}
+
+.asymmetric-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* ==========================================================================
+   Spread 01: Split-Canvas Hero (Deep Burgundy + Natural Uncropped Portrait)
+   ========================================================================== */
+
+.opening-split {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  min-height: 100svh;
+  padding-top: 4.5rem;
+  background-color: var(--burgundy);
+  border-bottom: 1px solid var(--rule-champagne);
+}
+
+.opening-left {
+  background-color: var(--burgundy);
+  color: var(--ivory);
+  display: flex;
+  align-items: center;
+  padding: clamp(2.5rem, 5.5vw, 5rem) var(--gutter);
+}
+
+.opening-left-inner {
+  max-width: 44rem;
+}
+
+.mobile-attorney-name {
+  display: none;
+}
+
+.hero-display {
+  margin: 0 0 2rem 0;
+  font-size: clamp(2.85rem, 5.2vw, 5.25rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+
+.hero-display-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.015em;
+  color: var(--champagne);
+}
+
+.hero-copy {
+  margin: 0 0 2.5rem 0;
+  max-width: 46ch;
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  line-height: 1.58;
+  color: rgba(245, 239, 230, 0.86);
+}
+
+.hero-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.65rem;
+  background-color: var(--champagne);
+  color: var(--burgundy);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  transition: background-color 180ms var(--ease-expo), gap 200ms var(--ease-expo);
+}
+
+.hero-cta:hover {
+  background-color: var(--champagne-bright);
+  gap: 1.1rem;
+}
+
+.hero-secondary-link {
+  color: var(--ivory);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(197, 166, 125, 0.55);
+  padding-bottom: 0.2rem;
+  transition: color 180ms var(--ease-expo), border-color 180ms var(--ease-expo);
+}
+
+.hero-secondary-link:hover {
+  color: var(--champagne);
+  border-bottom-color: var(--champagne);
+}
+
+.opening-right {
+  position: relative;
+  background-color: var(--burgundy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 4.5vw, 4rem);
+  border-left: 1px solid var(--rule-champagne);
+}
+
+.portrait-mat {
+  margin: 0;
+  width: 100%;
+  max-width: 520px;
+}
+
+.portrait-box {
+  position: relative;
+  border: 1px solid var(--champagne);
+  background-color: var(--ivory);
+  padding: 0.65rem;
+}
+
+.portrait-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.portrait-caption {
+  margin-top: 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+/* ==========================================================================
+   Spread 02: Warm Ivory Practice Index
+   ========================================================================== */
+
+.practice-spread {
+  padding-top: clamp(5rem, 9vw, 9rem);
+  padding-bottom: clamp(4.5rem, 8vw, 8rem);
+  background-color: var(--ivory);
+  border-bottom: 1px solid var(--rule);
+}
+
+.practice-top {
+  margin-bottom: clamp(2.5rem, 4vw, 4rem);
+}
+
+.spread-title {
+  grid-column: 1 / 13;
+  margin: 0;
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--burgundy);
+  text-wrap: balance;
+}
+
+.practice-index {
+  grid-column: 1 / 7;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+}
+
+.practice-row {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  align-items: baseline;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.65rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-subtle);
+  color: var(--ebony);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: color 160ms var(--ease-expo), padding-left 220ms var(--ease-expo);
+}
+
+.row-num {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ebony-muted);
+}
+
+.row-label {
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.practice-row:hover {
+  color: var(--wine);
+}
+
+.practice-row.is-active {
+  padding-left: 1rem;
+  color: var(--burgundy);
+  border-bottom: 2px solid var(--champagne);
+}
+
+.practice-row.is-active .row-num {
+  color: var(--wine);
+}
+
+.practice-dossier {
+  grid-column: 8 / 13;
+  padding-top: 0.5rem;
+}
+
+.dossier-heading {
+  margin: 0 0 0.75rem 0;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--burgundy);
+  text-wrap: balance;
+}
+
+.dossier-tag {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--wine);
+  font-variant-numeric: tabular-nums;
+}
+
+.dossier-copy {
+  margin: 0 0 2rem 0;
+  color: var(--ebony-muted);
+  max-width: 52ch;
+}
+
+.dossier-list {
+  margin: 0 0 2.25rem 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-subtle);
+}
+
+.dossier-list li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule-subtle);
+  font-size: 0.9375rem;
+}
+
+.editorial-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--burgundy);
+  text-decoration: none;
+  border-bottom: 2px solid var(--champagne);
+  padding-bottom: 0.3rem;
+  transition: color 180ms var(--ease-expo), border-color 180ms var(--ease-expo), gap 220ms var(--ease-expo);
+}
+
+.editorial-action:hover {
+  color: var(--wine);
+  border-bottom-color: var(--burgundy);
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   Spread 03: Sophisticated Wine Manifesto + Full-Bleed Architectural Plate
+   ========================================================================== */
+
+.manifesto-spread {
+  background-color: var(--wine);
+  color: var(--ivory);
+  border-bottom: 1px solid var(--rule);
+}
+
+.manifesto-band {
+  padding-top: clamp(5rem, 10vw, 9.5rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+.manifesto-col {
+  grid-column: 5 / 13;
+}
+
+.manifesto-heading {
+  margin: 0;
+  font-size: clamp(2.25rem, 4.8vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.manifesto-accent {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--champagne);
+}
+
+.full-bleed-plate {
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--rule-champagne);
+}
+
+.full-bleed-plate img {
+  width: 100%;
+  height: clamp(320px, 62vh, 720px);
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Spread 04: Warm Ivory Soft Criterio (Asymmetric Two-Zone Essay)
+   ========================================================================== */
+
+.criterion-spread {
+  padding-top: clamp(5rem, 9vw, 9rem);
+  padding-bottom: clamp(4.5rem, 8vw, 8rem);
+  background-color: var(--ivory-soft);
+  border-bottom: 1px solid var(--rule);
+}
+
+.criterion-left {
+  grid-column: 1 / 6;
+}
+
+.criterion-right {
+  grid-column: 7 / 13;
+  border-top: 1px solid var(--rule);
+}
+
+.criterion-entry {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+.entry-title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--wine);
+}
+
+.entry-copy {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--ebony-muted);
+}
+
+/* ==========================================================================
+   Spread 05: Deep Burgundy Closing & Consultation
+   ========================================================================== */
+
+.consult-spread {
+  background-color: var(--burgundy);
+  color: var(--ivory);
+  padding-top: clamp(5rem, 9vw, 9rem);
+}
+
+.consult-top {
+  padding-bottom: clamp(4rem, 7vw, 7rem);
+}
+
+.consult-headline-col {
+  grid-column: 1 / 6;
+}
+
+.consult-monumental {
+  margin: 0 0 1.75rem 0;
+  font-size: clamp(2.75rem, 5.5vw, 5.25rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.consult-monumental .monumental-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  text-transform: none;
+  color: var(--champagne);
+}
+
+.consult-lead {
+  margin: 0 0 3rem 0;
+  max-width: 44ch;
+  color: rgba(245, 239, 230, 0.84);
+}
+
+.consult-meta {
+  margin: 0;
+  border-top: 1px solid var(--rule-champagne);
+}
+
+.meta-pair {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule-inverted);
+  font-size: 0.9375rem;
+}
+
+.meta-pair dt {
+  font-weight: 700;
+  color: var(--champagne);
+}
+
+.meta-pair dd {
+  margin: 0;
+  color: rgba(245, 239, 230, 0.84);
+}
+
+.location-minimap {
+  margin-top: 2rem;
+  border: 1px solid var(--champagne);
+  background-color: var(--ivory-soft);
+}
+
+.location-minimap iframe {
+  display: block;
+  width: 100%;
+  height: 210px;
+  border: 0;
+}
+
+.consult-form-col {
+  grid-column: 7 / 13;
+}
+
+.architectural-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field-group label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+  width: 100%;
+  padding: 0.85rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-inverted);
+  border-radius: 0;
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  transition: border-color 160ms var(--ease-expo);
+}
+
+.field-group select option {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+
+.field-group input::placeholder,
+.field-group textarea::placeholder {
+  color: rgba(245, 239, 230, 0.65);
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+  border-bottom-color: var(--champagne);
+}
+
+.field-group input:focus-visible,
+.field-group select:focus-visible,
+.field-group textarea:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 3px;
+}
+
+.field-error {
+  min-height: 1.1em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.submit-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.15rem 1.5rem;
+  background-color: var(--champagne);
+  color: var(--burgundy);
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-expo);
+}
+
+.submit-action:hover {
+  background-color: var(--champagne-bright);
+}
+
+.form-note {
+  margin: -0.75rem 0 0 0;
+  font-size: 0.8125rem;
+  color: rgba(245, 239, 230, 0.74);
+}
+
+.form-status {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--champagne);
+  color: var(--ivory);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.75rem var(--gutter);
+  border-top: 1px solid var(--rule-champagne);
+  font-size: 0.8125rem;
+  color: rgba(245, 239, 230, 0.74);
+}
+
+.back-top {
+  color: var(--champagne);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-top:hover {
+  color: var(--ivory);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .top-header {
+    background-color: var(--burgundy);
+  }
+
+  .header-inner {
+    gap: 0.75rem;
+  }
+
+  .opening-split {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding-top: 4.5rem;
+    overflow: hidden;
+  }
+
+  .opening-left {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(
+      to top,
+      rgba(72, 31, 43, 0.96) 0%,
+      rgba(72, 31, 43, 0.88) 48%,
+      rgba(72, 31, 43, 0.45) 76%,
+      rgba(72, 31, 43, 0) 100%
+    );
+    padding-top: clamp(13.5rem, 36vh, 19rem);
+    padding-bottom: 2.75rem;
+  }
+
+  .mobile-attorney-name {
+    display: block;
+    margin: 0 0 0.75rem 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--champagne);
+  }
+
+  .opening-right {
+    position: absolute;
+    top: 4.4rem;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    padding: 0;
+    border-left: 0;
+    border-top: 0;
+  }
+
+  .portrait-mat {
+    max-width: none;
+    height: 100%;
+  }
+
+  .portrait-box {
+    border: 0;
+    padding: 0;
+    height: 100%;
+    background: transparent;
+  }
+
+  .portrait-box img {
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .portrait-caption {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0.4rem 0.8rem;
+    background: transparent;
+    border: 1px solid var(--champagne);
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .primary-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 2rem var(--gutter) 2.5rem;
+    background-color: var(--burgundy);
+    border-bottom: 1px solid var(--rule-champagne);
+  }
+
+  .primary-nav.is-open {
+    display: flex;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .nav-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .manifesto-col,
+  .practice-index,
+  .practice-dossier,
+  .criterion-left,
+  .criterion-right,
+  .consult-headline-col,
+  .consult-form-col {
+    grid-column: 1 / 13;
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-logo {
+    height: 46px;
+  }
+
+  .brand-name {
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  .meta-pair {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
