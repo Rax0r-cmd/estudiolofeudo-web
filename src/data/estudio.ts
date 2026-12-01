@@ -11,10 +11,25 @@ export interface PracticeArea {
 
 export const PRACTICE_AREAS: PracticeArea[] = [
   {
-    id: 'civil-comercial',
+    id: 'sucesiones-usucapion',
     num: '01',
+    label: 'Sucesiones y Usucapión',
+    code: 'ESPECIALIDAD PRINCIPAL — Sucesiones · Posesión · Escrituración',
+    title: 'Tramitación sucesoria y juicios de usucapión.',
+    description:
+      'Dedicación especial a sucesiones ab intestato y testamentarias, declaratoria de herederos, partición e inscripción de bienes, y juicios de usucapión (prescripción adquisitiva) para regularizar títulos y defender la posesión de inmuebles.',
+    deliverables: [
+      'Sucesiones, declaratoria de herederos e inscripción registral de bienes',
+      'Juicios de usucapión (prescripción adquisitiva) y defensa posesoria',
+      'Particiones hereditarias, cesión de derechos y escrituración',
+    ],
+    selectValue: 'Sucesiones y Usucapión',
+  },
+  {
+    id: 'civil-comercial',
+    num: '02',
     label: 'Derecho Civil y Comercial',
-    code: 'ÁREA 01 — Contratos · Obligaciones · Daños',
+    code: 'ÁREA 02 — Contratos · Obligaciones · Daños',
     title: 'Asesoramiento civil y comercial, contratos y reclamos patrimoniales.',
     description:
       'Patrocinio y asesoramiento en contratación civil y comercial, incumplimientos contractuales, desalojos, cobros y reclamos por daños y perjuicios.',
@@ -24,21 +39,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       'Mediaciones prejudiciales y patrocinio en el fuero civil y comercial',
     ],
     selectValue: 'Derecho Civil y Comercial',
-  },
-  {
-    id: 'sucesiones-usucapion',
-    num: '02',
-    label: 'Sucesiones y Usucapión',
-    code: 'ÁREA 02 — Sucesiones · Posesión · Escrituración',
-    title: 'Tramitación sucesoria y regularización dominial de inmuebles.',
-    description:
-      'Gestión integral de sucesiones ab intestato y testamentarias, declaratoria de herederos, partición e inscripción de bienes, y juicios de usucapión (prescripción adquisitiva).',
-    deliverables: [
-      'Sucesiones, declaratoria de herederos e inscripción registral',
-      'Juicios de usucapión y defensa de la posesión inmobiliaria',
-      'Acuerdos de partición y regularización de títulos',
-    ],
-    selectValue: 'Sucesiones y Usucapión',
   },
   {
     id: 'laboral-art',
