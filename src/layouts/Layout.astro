@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = 'Estudio Lofeudo | Sucesiones, Usucapión y Abogacía en Mar del Plata',
-  description = 'Estudio jurídico independiente dirigido por la Dra. Ana María Lofeudo & Asociadas en Mar del Plata (Salta 1232). Especialistas en sucesiones, juicios de usucapión, derecho civil y comercial, laboral, ART y familia.',
+  title = 'Estudio Lofeudo | Sucesiones, Usucapión y Abogacía en Mar del Plata y Buenos Aires',
+  description = 'Estudio jurídico independiente dirigido por la Dra. Ana María Lofeudo & Asociadas. Atención en Mar del Plata (Salta 1232) y Buenos Aires. Especialistas en sucesiones, juicios de usucapión, derecho civil y comercial, laboral, ART y familia.',
 } = Astro.props;
 
 const rawBase = import.meta.env.BASE_URL;
@@ -32,10 +32,20 @@ const schemaOrg = {
     addressRegion: 'Provincia de Buenos Aires',
     addressCountry: 'AR',
   },
-  areaServed: {
-    '@type': 'City',
-    name: 'Mar del Plata',
-  },
+  areaServed: [
+    {
+      '@type': 'City',
+      name: 'Mar del Plata',
+    },
+    {
+      '@type': 'City',
+      name: 'Buenos Aires',
+    },
+    {
+      '@type': 'AdministrativeArea',
+      name: 'Provincia de Buenos Aires',
+    },
+  ],
   knowsAbout: [
     'Sucesiones',
     'Usucapión',
