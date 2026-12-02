@@ -320,7 +320,7 @@ if (form && formStatus) {
     const timeoutId = window.setTimeout(() => controller.abort(), 12000);
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/shonimdp@gmail.com', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         signal: controller.signal,
         headers: {
@@ -328,17 +328,18 @@ if (form && formStatus) {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          Nombre: clientName,
-          Email: emailVal,
-          Materia: selectedArea,
-          Consulta: summaryInput.value.trim(),
-          _subject: `Nueva consulta web (${selectedArea}) — Estudio Lofeudo`,
-          _template: 'table',
+          access_key: '58976c3b-5a8b-4fed-b912-9adfd93246ca',
+          subject: `Nueva consulta web (${selectedArea}) — Estudio Lofeudo`,
+          from_name: 'Estudio Lofeudo Web',
+          name: clientName,
+          email: emailVal,
+          materia: selectedArea,
+          message: summaryInput.value.trim(),
         }),
       });
 
       const data = await response.json().catch(() => null);
-      if (!response.ok || (data && data.success === 'false')) {
+      if (!response.ok || !data?.success) {
         throw new Error('Error al enviar');
       }
 
