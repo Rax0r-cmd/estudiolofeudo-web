@@ -299,7 +299,7 @@ a {
 }
 
 .hero-copy {
-  margin: 0 0 clamp(1.25rem, 2.8vh, 2.25rem) 0;
+  margin: 0 0 clamp(2rem, 4.2vh, 3rem) 0;
   max-width: 46ch;
   font-size: clamp(1rem, 1.2vw, 1.15rem);
   line-height: 1.55;
@@ -357,14 +357,14 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(1.25rem, 3vh, 3rem) clamp(1.5rem, 3vw, 3.5rem);
+  padding: clamp(1rem, 2vh, 2rem) clamp(1.5rem, 3vw, 3.5rem);
   border-left: 1px solid var(--rule-champagne);
 }
 
 .portrait-mat {
   margin: 0;
   width: 100%;
-  max-width: min(330px, 38vh);
+  max-width: min(390px, 44vh);
 }
 
 .portrait-box {
