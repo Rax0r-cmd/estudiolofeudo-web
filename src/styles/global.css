@@ -785,9 +785,12 @@ a {
 .submit-action {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 1.15rem 1.5rem;
+  justify-content: center;
+  gap: 1rem;
+  align-self: flex-start;
+  width: fit-content;
+  min-width: 240px;
+  padding: 1.05rem 1.85rem;
   background-color: var(--champagne);
   color: var(--burgundy);
   border: 0;
@@ -1098,6 +1101,10 @@ a {
 }
 
 @media (max-width: 768px) {
+  .submit-action {
+    width: 100%;
+  }
+
   .wa-float {
     right: 1rem;
     bottom: 1rem;
