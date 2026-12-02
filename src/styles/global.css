@@ -849,20 +849,21 @@ a {
   z-index: 95;
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.85rem 1.2rem;
-  background-color: var(--champagne);
-  color: var(--burgundy);
-  border: 1px solid var(--burgundy);
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  background-color: var(--burgundy);
+  color: var(--champagne);
+  border: 1px solid var(--champagne);
   text-decoration: none;
-  font-size: 0.875rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  transition: background-color 180ms var(--ease-expo), transform 180ms var(--ease-expo);
+  box-shadow: 0 6px 20px rgba(20, 10, 14, 0.25);
+  transition: background-color 180ms var(--ease-expo), color 180ms var(--ease-expo), transform 180ms var(--ease-expo);
 }
 
 .wa-float:hover {
-  background-color: var(--champagne-bright);
+  background-color: var(--champagne);
+  color: var(--burgundy);
   transform: translateY(-2px);
 }
 
@@ -1013,7 +1014,8 @@ a {
   .wa-float {
     right: 1rem;
     bottom: 1rem;
-    padding: 0.75rem 1rem;
+    width: 44px;
+    height: 44px;
   }
 
   .brand-logo {
