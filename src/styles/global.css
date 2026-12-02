@@ -595,6 +595,19 @@ a {
   grid-column: 1 / 6;
 }
 
+.criterion-lead {
+  margin: 1.5rem 0 0 0;
+  max-width: 40ch;
+  font-size: 1.0625rem;
+  line-height: 1.58;
+  color: var(--ebony-muted);
+}
+
+.criterion-lead strong {
+  color: var(--burgundy);
+  font-weight: 700;
+}
+
 .criterion-right {
   grid-column: 7 / 13;
   border-top: 1px solid var(--rule);
