@@ -317,7 +317,7 @@ if (form && formStatus) {
     }
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/Analofeudo@hotmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/shonimdp@gmail.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -337,7 +337,7 @@ if (form && formStatus) {
         throw new Error('Error al enviar');
       }
 
-      formStatus.textContent = `Gracias, ${clientName}. Su consulta sobre ${selectedArea} fue enviada a Analofeudo@hotmail.com.`;
+      formStatus.textContent = `Gracias, ${clientName}. Su consulta sobre ${selectedArea} fue enviada correctamente.`;
       formStatus.hidden = false;
       form.reset();
     } catch {
