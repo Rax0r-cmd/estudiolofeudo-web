@@ -259,7 +259,7 @@ a {
   display: grid;
   grid-template-columns: 1.12fr 0.88fr;
   min-height: 100svh;
-  padding-top: 4.5rem;
+  padding-top: 4.85rem;
   background-color: var(--burgundy);
   border-bottom: 1px solid var(--rule-champagne);
 }
@@ -269,7 +269,7 @@ a {
   color: var(--ivory);
   display: flex;
   align-items: center;
-  padding: clamp(2.5rem, 5.5vw, 5rem) var(--gutter);
+  padding: clamp(1.5rem, 3.2vh, 3.5rem) var(--gutter);
 }
 
 .opening-left-inner {
@@ -281,8 +281,8 @@ a {
 }
 
 .hero-display {
-  margin: 0 0 2rem 0;
-  font-size: clamp(2.85rem, 5.2vw, 5.25rem);
+  margin: 0 0 clamp(1rem, 2.2vh, 1.85rem) 0;
+  font-size: clamp(2.35rem, 4.5vw, 4.75rem);
   font-weight: 800;
   line-height: 0.94;
   letter-spacing: -0.035em;
@@ -299,10 +299,10 @@ a {
 }
 
 .hero-copy {
-  margin: 0 0 2.5rem 0;
+  margin: 0 0 clamp(1.25rem, 2.8vh, 2.25rem) 0;
   max-width: 46ch;
-  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
-  line-height: 1.58;
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.55;
   color: rgba(245, 239, 230, 0.86);
 }
 
@@ -357,14 +357,14 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(2rem, 4.5vw, 4rem);
+  padding: clamp(1.25rem, 3vh, 3rem) clamp(1.5rem, 3vw, 3.5rem);
   border-left: 1px solid var(--rule-champagne);
 }
 
 .portrait-mat {
   margin: 0;
   width: 100%;
-  max-width: 340px;
+  max-width: min(330px, 38vh);
 }
 
 .portrait-box {
