@@ -839,6 +839,38 @@ a {
 }
 
 /* ==========================================================================
+   Floating WhatsApp Action
+   ========================================================================== */
+
+.wa-float {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.2rem;
+  background-color: var(--champagne);
+  color: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  transition: background-color 180ms var(--ease-expo), transform 180ms var(--ease-expo);
+}
+
+.wa-float:hover {
+  background-color: var(--champagne-bright);
+  transform: translateY(-2px);
+}
+
+.wa-icon {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 
@@ -978,6 +1010,12 @@ a {
 }
 
 @media (max-width: 768px) {
+  .wa-float {
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.75rem 1rem;
+  }
+
   .brand-logo {
     height: 46px;
   }

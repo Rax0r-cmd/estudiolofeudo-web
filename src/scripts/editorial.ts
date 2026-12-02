@@ -263,12 +263,13 @@ if (dossierCta && areaSelect) {
   });
 }
 
-// 6. Consultation form validation
+// 6. Consultation form validation & real email delivery via FormSubmit
 const form = document.getElementById('consultation-form') as HTMLFormElement | null;
 const formStatus = document.getElementById('form-status');
+const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
 
 if (form && formStatus) {
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const nameInput = document.getElementById('client-name') as HTMLInputElement;
@@ -308,9 +309,46 @@ if (form && formStatus) {
     }
 
     const selectedArea = areaSelect ? areaSelect.value : 'Consulta general';
-    formStatus.textContent =
-      `Solicitud registrada para ${nameInput.value.trim()} (${selectedArea}). Conecte este formulario a su servidor o CRM para envío real.`;
-    formStatus.hidden = false;
-    form.reset();
+    const clientName = nameInput.value.trim();
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando consulta...';
+    }
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/Analofeudo@hotmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          Nombre: clientName,
+          Email: emailVal,
+          Materia: selectedArea,
+          Consulta: summaryInput.value.trim(),
+          _subject: `Nueva consulta web (${selectedArea}) — Estudio Lofeudo`,
+          _template: 'table',
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Error al enviar');
+      }
+
+      formStatus.textContent = `Gracias, ${clientName}. Su consulta sobre ${selectedArea} fue enviada a Analofeudo@hotmail.com.`;
+      formStatus.hidden = false;
+      form.reset();
+    } catch {
+      formStatus.textContent =
+        'No se pudo enviar automáticamente. Puede escribir directo a Analofeudo@hotmail.com o por WhatsApp al 2235 224 942.';
+      formStatus.hidden = false;
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Enviar consulta <span aria-hidden="true">→</span>';
+      }
+    }
   });
 }
