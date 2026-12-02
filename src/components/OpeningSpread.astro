@@ -32,12 +32,14 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
     <figure class="portrait-mat" data-gsap="hero-photo">
       <div class="portrait-box">
         <picture>
+          <source srcset={`${base}assets/images/estudio-lofeudo-titular.avif`} type="image/avif" />
           <source srcset={`${base}assets/images/estudio-lofeudo-titular.webp`} type="image/webp" />
           <img
             src={`${base}assets/images/estudio-lofeudo-titular.png`}
             alt="Dra. Ana María Lofeudo en su estudio jurídico de Mar del Plata"
             width="941"
             height="1672"
+            loading="eager"
             fetchpriority="high"
             decoding="async"
           />

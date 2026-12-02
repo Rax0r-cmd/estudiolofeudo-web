@@ -608,6 +608,35 @@ a {
   font-weight: 700;
 }
 
+.criterion-portrait {
+  margin: 2.25rem 0 0 0;
+  width: 100%;
+  max-width: 340px;
+}
+
+.criterion-portrait-box {
+  border: 1px solid var(--wine);
+  background-color: var(--ivory);
+  padding: 0.5rem;
+}
+
+.criterion-portrait-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.criterion-portrait-caption {
+  margin-top: 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
 .criterion-right {
   grid-column: 7 / 13;
   border-top: 1px solid var(--rule);

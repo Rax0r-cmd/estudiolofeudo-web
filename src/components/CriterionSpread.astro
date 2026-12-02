@@ -1,5 +1,8 @@
 ---
 import { CRITERION_PILLARS } from '../data/estudio';
+
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 ---
 
 <section class="criterion-spread" id="criterio" aria-labelledby="criterio-heading">
@@ -11,6 +14,26 @@ import { CRITERION_PILLARS } from '../data/estudio';
       <p class="criterion-lead">
         Asociada al estudio la <strong>Dra. María Sol Borsani</strong>, abogada y mediadora. Con amplia experiencia profesional y permanente capacitación.
       </p>
+
+      <figure class="criterion-portrait">
+        <div class="criterion-portrait-box">
+          <picture>
+            <source srcset={`${base}assets/images/estudio-lofeudo-asociada.avif`} type="image/avif" />
+            <source srcset={`${base}assets/images/estudio-lofeudo-asociada.webp`} type="image/webp" />
+            <img
+              src={`${base}assets/images/estudio-lofeudo-asociada.png`}
+              alt="Dra. María Sol Borsani, abogada y mediadora asociada a Estudio Lofeudo"
+              width="900"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <figcaption class="criterion-portrait-caption">
+          Dra. María Sol Borsani — Abogada y mediadora
+        </figcaption>
+      </figure>
     </div>
 
     <div class="criterion-right">
