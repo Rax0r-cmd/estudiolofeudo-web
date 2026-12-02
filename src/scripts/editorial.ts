@@ -313,12 +313,16 @@ if (form && formStatus) {
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Enviando consulta...';
+      submitBtn.innerHTML = '<span>Enviando consulta...</span><span class="loader" aria-hidden="true"></span>';
     }
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
 
     try {
       const response = await fetch('https://formsubmit.co/ajax/shonimdp@gmail.com', {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
@@ -333,7 +337,8 @@ if (form && formStatus) {
         }),
       });
 
-      if (!response.ok) {
+      const data = await response.json().catch(() => null);
+      if (!response.ok || (data && data.success === 'false')) {
         throw new Error('Error al enviar');
       }
 
@@ -342,9 +347,10 @@ if (form && formStatus) {
       form.reset();
     } catch {
       formStatus.textContent =
-        'No se pudo enviar automáticamente. Puede escribir directo a Analofeudo@hotmail.com o por WhatsApp al 2235 224 942.';
+        'No se pudo enviar automáticamente en este momento. Puede escribir directo a Analofeudo@hotmail.com o por WhatsApp al 2235 224 942.';
       formStatus.hidden = false;
     } finally {
+      window.clearTimeout(timeoutId);
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = 'Enviar consulta <span aria-hidden="true">→</span>';
