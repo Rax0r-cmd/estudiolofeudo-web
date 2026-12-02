@@ -364,21 +364,21 @@ a {
 .portrait-mat {
   margin: 0;
   width: 100%;
-  max-width: 520px;
+  max-width: 340px;
 }
 
 .portrait-box {
   position: relative;
   border: 1px solid var(--champagne);
   background-color: var(--ivory);
-  padding: 0.65rem;
+  padding: 0.55rem;
 }
 
 .portrait-box img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 941 / 1672;
   object-fit: cover;
 }
 
@@ -907,13 +907,16 @@ a {
     padding: 0;
     height: 100%;
     background: transparent;
+    overflow: hidden;
   }
 
   .portrait-box img {
     height: 100%;
     aspect-ratio: auto;
     object-fit: cover;
-    object-position: center top;
+    object-position: center 40%;
+    transform: scale(1.55) translateY(-15%);
+    transform-origin: 45% 38%;
   }
 
   .portrait-caption {
