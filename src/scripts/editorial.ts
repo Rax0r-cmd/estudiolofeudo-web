@@ -332,10 +332,10 @@ if (form && formStatus) {
           subject: `Nueva consulta web (${selectedArea}) — Estudio Lofeudo`,
           from_name: 'Estudio Lofeudo Web',
           replyto: emailVal,
-          name: clientName,
-          email: emailVal,
-          materia: selectedArea,
-          message: summaryInput.value.trim(),
+          Nombre: clientName,
+          Correo: emailVal,
+          Materia: selectedArea,
+          Consulta: summaryInput.value.trim(),
         }),
       });
 
